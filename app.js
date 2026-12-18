@@ -130,6 +130,8 @@ app.use((err,req,res,next)=>{
     //res.status(statusCode).send(errName +": "+message);
 });
 
-app.listen(8080,()=>{
-    console.log("Server is listening on poert 8080");
+const port = process.env.PORT || 8080;
+
+app.listen(port, "0.0.0.0", () => {
+    console.log(`Server is listening on port ${port}`);
 });
