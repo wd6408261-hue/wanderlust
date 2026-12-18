@@ -69,8 +69,6 @@ const sessionOptions={
 // app.get("/",(req,res)=>{
 //     res.send("Hi , I am root");
 // });
-
-
  
 app.use(session(sessionOptions));
 app.use(flash());
@@ -116,6 +114,10 @@ app.use("/",userRouter);
 //     console.log("Sample was saved");
 //     res.send("Successful");
 // });
+
+app.get("/", (req, res) => {
+    res.redirect("/listings");
+});
 
 app.all("*splat",(req,res,next)=>{
     next(new ExpressError(404,"Page not found!"));
